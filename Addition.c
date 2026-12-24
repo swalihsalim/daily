@@ -9,5 +9,3 @@ int main() {
     printf("Sum of %d and %d is %d\n", a, b, sum);
 
     return 0;
-}
-/* Copyright (c) 2023 Mahendra Mahara */
