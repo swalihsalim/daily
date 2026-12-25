@@ -12,4 +12,3 @@ int main() {
 
     return 0;
 }
-/* Copyright (c) 2023 Mahendra Mahara */
