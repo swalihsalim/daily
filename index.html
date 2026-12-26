@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SalCode - Swalih Salim</title>
+<meta name="description" content="Swalih Salim's projects and study workspace.">
+<style>
+/* ---------- Theme colours ---------- */
+:root {
+  color-scheme: light;
+  --plane: #f5f6f8; --surface: #ffffff; --sunk: #eceef2;
+  --ink: #191919; --ink2: #5c5f66; --line: #dfe1e6; --axis: #c2c2c2;
+  --accent: #a3195b; --accent-ink: #ffffff; --accent-wash: #fae9f1;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894;
+  --bad: #b3261e; --good: #006c10;
+  --display: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Segoe UI", system-ui, sans-serif;
+  --body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --code: Consolas, "SF Mono", Menlo, monospace;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --plane: #101012; --surface: #191919; --sunk: #242427;
+  --ink: #efefef; --ink2: #a6a6ab; --line: #303034; --axis: #474747;
+  --accent: #ff8ab5; --accent-ink: #2b0616; --accent-wash: #371a26;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888;
+  --bad: #ff9a92; --good: #53c556;
+}
+
+/* ---------- Basics ---------- */
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--plane); color: var(--ink); font: 16px/1.55 var(--body); }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 3px; }
+ul { list-style: none; margin: 0; padding: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.muted { color: var(--ink2); }
+.small { font-size: 14px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; text-decoration: none; color: var(--ink); font-weight: 600; white-space: nowrap; }
+.btn:hover { border-color: var(--ink2); }
+.btn.main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.main:hover { filter: brightness(1.08); }
+.btn.plain { background: none; border-color: transparent; color: var(--accent); padding-inline: 8px; }
+.btn.plain:hover { background: var(--accent-wash); }
+.btn.danger { color: var(--bad); }
+.tag { display: inline-block; font-size: 13px; padding: 1px 8px; border-radius: 5px; background: var(--sunk); color: var(--ink2); }
+.tag.todo { background: none; border: 1px dashed var(--ink2); }
+.dot { display: inline-block; flex: none; width: 10px; height: 10px; border-radius: 3px; background: var(--c); margin-right: 7px; }
+
+/* ---------- Top bar ---------- */
+.top { display: flex; align-items: center; gap: 8px; max-width: 1160px; margin: auto; padding: 16px 24px; }
+.logo { font: 600 23px var(--display); color: var(--ink); text-decoration: none; margin-right: auto; }
+.logo b { color: var(--accent); font-weight: 600; }
+.top nav { display: flex; gap: 4px; margin-right: 8px; }
+.top nav a { color: var(--ink); text-decoration: none; padding: 8px 10px; border-radius: 6px; }
+.top nav a:hover { background: var(--sunk); }
+
+/* ---------- Homepage ---------- */
+.wrap { max-width: 1160px; margin: auto; padding: 0 24px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: center; padding-block: 48px 80px; }
+.hero h1 { font-size: clamp(42px, 6.4vw, 76px); letter-spacing: -.02em; }
+.hero p { font-size: 19px; max-width: 54ch; margin: 22px 0 30px; color: var(--ink2); }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.flow { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+.flow svg { display: block; width: 100%; max-height: 480px; }
+.flow .shape { fill: var(--surface); stroke: var(--ink2); stroke-width: 1.5; transition: fill .25s, stroke .25s; }
+.flow text { fill: var(--ink); font: 15px var(--body); text-anchor: middle; }
+.flow .wire { fill: none; stroke: var(--axis); stroke-width: 1.5; }
+.flow .on .shape { fill: var(--accent); stroke: var(--accent); }
+.flow .on text { fill: var(--accent-ink); }
+.flow-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 12px; }
+.band { border-top: 1px solid var(--line); padding-block: 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px 56px; }
+.band h2 { font-size: 30px; }
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 10px 28px; margin: 26px 0 0; }
+.facts dt { color: var(--ink2); } .facts dd { margin: 0; }
+.featured { background: var(--accent); color: var(--accent-ink); border-radius: 14px; padding: 32px; }
+.featured h3 { font-size: 34px; } .featured p { max-width: 60ch; margin: 10px 0 14px; }
+.plist li { padding: 22px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 200px 1fr; gap: 6px 24px; }
+.plist h3 { font-size: 21px; }
+.skills li { display: grid; grid-template-columns: 200px 1fr; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+footer { border-top: 1px solid var(--line); padding-block: 24px 40px; color: var(--ink2); }
+
+/* ---------- Login ---------- */
+.login { max-width: 420px; margin: 7vh auto; padding: 32px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.login h1 { font-size: 32px; margin-bottom: 8px; }
+.field { display: block; margin-top: 16px; }
+.field > span { display: block; font-weight: 600; font-size: 14px; margin-bottom: 5px; }
+.field input:not([type=checkbox]), .field select, .field textarea, .search { width: 100%; min-height: 42px; padding: 8px 11px; border: 1px solid var(--axis); border-radius: 8px; background: var(--surface); }
+.field textarea { min-height: 130px; resize: vertical; }
+.check { display: flex; gap: 10px; align-items: center; margin-top: 16px; }
+input[type=checkbox] { accent-color: var(--accent); width: 19px; height: 19px; flex: none; margin: 0; cursor: pointer; }
+
+/* ---------- Workspace ---------- */
+.app { display: grid; grid-template-columns: 212px minmax(0, 1fr); min-height: 100vh; }
+.side { background: var(--surface); border-right: 1px solid var(--line); padding: 22px 14px; display: flex; flex-direction: column; gap: 3px; position: sticky; top: 0; height: 100vh; overflow: auto; }
+.side .logo { padding: 0 10px 16px; margin: 0; }
+.side nav { display: grid; gap: 3px; }
+.side nav a { color: var(--ink); text-decoration: none; padding: 9px 10px; border-radius: 7px; }
+.side nav a:hover { background: var(--sunk); }
+.side nav a[aria-current] { background: var(--accent-wash); color: var(--accent); font-weight: 600; }
+.side-foot { margin-top: auto; padding-top: 18px; display: grid; gap: 6px; }
+main.work { padding: 30px 36px 64px; max-width: 1180px; width: 100%; }
+.demo-note { font-size: 14px; color: var(--ink2); margin-bottom: 22px; }
+.head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+.head h1 { font-size: 34px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; min-width: 0; }
+.panel h2 { font-size: 20px; margin-bottom: 14px; }
+.panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.two { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.stack { display: grid; gap: 20px; min-width: 0; }
+.lead { font: 600 clamp(24px, 3vw, 34px)/1.3 var(--display); max-width: 30ch; margin-bottom: 28px; text-wrap: balance; }
+.list > li { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line); }
+.list > li:first-child { border-top: 0; }
+.grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.done { text-decoration: line-through; color: var(--ink2); }
+.late { color: var(--bad); font-weight: 600; }
+.link { background: none; border: 0; padding: 4px 0; text-align: left; cursor: pointer; font-weight: 600; overflow-wrap: anywhere; }
+.link:hover { color: var(--accent); }
+.empty { color: var(--ink2); padding: 12px 0; }
+.seg { display: flex; flex-wrap: wrap; gap: 4px; background: var(--sunk); padding: 4px; border-radius: 9px; width: fit-content; margin-bottom: 18px; }
+.seg button { border: 0; background: none; padding: 7px 13px; border-radius: 6px; cursor: pointer; }
+.seg button[aria-pressed=true] { background: var(--surface); font-weight: 600; box-shadow: 0 1px 2px #0002; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.card { display: flex; flex-direction: column; gap: 10px; }
+.card h2 { margin: 0; }
+.note-body { white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink2); }
+.push { margin-top: auto; padding-top: 6px; }
+.meter { height: 8px; border-radius: 8px; background: var(--sunk); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 8px; background: var(--c, var(--accent)); }
+.week { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.day h3 { font-size: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--line); margin-bottom: 8px; }
+.day.today h3 { border-color: var(--accent); color: var(--accent); }
+.slot { display: block; width: 100%; text-align: left; border: 0; background: var(--sunk); border-radius: 8px; padding: 10px; margin-bottom: 8px; cursor: pointer; }
+.slot:hover { outline: 1px solid var(--ink2); }
+.slot b { display: flex; align-items: center; font-size: 14px; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: 14px; color: var(--ink2); font-weight: 600; }
+th, td { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--line); }
+.scroll { overflow-x: auto; }
+td input { width: 80px; min-height: 38px; padding: 4px 8px; border: 1px solid var(--axis); border-radius: 6px; background: var(--surface); }
+.clock { font: 600 clamp(68px, 11vw, 116px)/1 var(--display); font-variant-numeric: tabular-nums; margin: 20px 0; }
+
+/* ---------- Charts ---------- */
+.cols { display: grid; grid-template-columns: repeat(7, 1fr); height: 170px; border-bottom: 1px solid var(--axis); }
+.col { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; border: 0; background: none; padding: 0; cursor: default; }
+.col i { width: 24px; max-width: 70%; background: var(--accent); border-radius: 4px 4px 0 0; }
+.col:hover i, .col:focus-visible i { filter: brightness(1.15); }
+.col span { font-size: 13px; margin-bottom: 4px; }
+.days { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; font-size: 13px; color: var(--ink2); padding-top: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; color: var(--ink2); margin-bottom: 8px; }
+.legend span { display: flex; align-items: center; }
+.chart { width: 100%; display: block; }
+.chart text { font: 12px var(--body); fill: var(--ink2); }
+.pt { cursor: default; } .pt:focus { outline: none; } .pt:focus-visible .hit { stroke: var(--accent); stroke-width: 2; }
+#tip { position: fixed; z-index: 99; pointer-events: none; background: var(--ink); color: var(--plane); padding: 6px 10px; border-radius: 6px; font-size: 14px; max-width: 240px; }
+
+/* ---------- Dialog and message ---------- */
+dialog { width: min(500px, calc(100vw - 32px)); border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); padding: 26px; }
+dialog::backdrop { background: #000a; }
+dialog h2 { font-size: 24px; }
+.actions { display: flex; gap: 10px; margin-top: 24px; } .actions .danger { margin-right: auto; }
+#msg { position: fixed; bottom: 20px; left: 50%; translate: -50% 0; background: var(--ink); color: var(--plane); padding: 10px 18px; border-radius: 8px; z-index: 50; }
+
+@media (max-width: 860px) {
+  .hero, .band, .two { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-block: 24px 56px; gap: 36px; } .band { padding-block: 44px; gap: 22px; }
+  .top nav { display: none; } .top, .wrap { padding-inline: 18px; }
+  .plist li, .skills li { grid-template-columns: 1fr; gap: 4px; }
+  .facts { grid-template-columns: 1fr; gap: 2px; } .facts dd { margin-bottom: 12px; }
+  .app { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .side { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); padding: 14px; }
+  .side nav { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .side nav a { text-align: center; font-size: 13px; padding: 10px 2px; }
+  .side-foot { display: flex; flex-wrap: wrap; padding-top: 10px; } .side-foot .btn { font-size: 14px; padding-inline: 10px; }
+  main.work { padding: 22px 18px 56px; }
+  .week { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<dialog id="dlg" aria-labelledby="dlg-title"></dialog>
+<div id="tip" hidden></div>
+<div id="msg" role="status" hidden></div>
+
+<script>
+/* ===== Small helpers ===== */
+const $ = (sel) => document.querySelector(sel);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const dayFrom = (n) => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return iso(d); };
+const parse = (s) => new Date(s + 'T12:00:00');
+const daysTo = (s) => Math.round((parse(s) - parse(dayFrom(0))) / 864e5);
+const nice = (s) => parse(s).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+const when = (s) => { const n = daysTo(s); return n === 0 ? 'Today' : n === 1 ? 'Tomorrow' : n === -1 ? 'Yesterday' : nice(s); };
+const mins = (m) => m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60} min` : ''}`;
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+
+/* ===== Sample data (the real app keeps this in a database) ===== */
+function sampleData() {
+  const topics = (names, done) => names.map((name, i) => ({ id: newId(), name, done: i < done }));
+  return {
+    subjects: [
+      { id: 'prog', name: 'Fundamentals of Programming', short: 'Programming', color: '--s1', kind: 'Major', credits: 4, gp: 8, topics: topics(['Algorithms and flowcharts', 'Variables and data types', 'Decisions and loops', 'Functions', 'Arrays and strings', 'Pointers', 'File handling'], 4) },
+      { id: 'calc', name: 'Calculus', short: 'Calculus', color: '--s2', kind: 'Major', credits: 4, gp: 7, topics: topics(['Limits and continuity', 'Differentiation', 'Applications of derivatives', 'Integration techniques', 'Definite integrals', 'Partial derivatives'], 2) },
+      { id: 'stat', name: 'Introduction to Probability Theory and Probability Distributions', short: 'Probability', color: '--s3', kind: 'Minor: Statistics', credits: 4, gp: 8, topics: topics(['Sample space and events', 'Conditional probability', "Bayes' theorem", 'Random variables', 'Expectation and variance', 'Binomial distribution', 'Poisson distribution', 'Normal distribution'], 3) }
+    ],
+    projects: [
+      { id: 'p1', name: 'SalCode', about: 'A personal website and study workspace. It brings my projects, tasks, notes and studies together in one place.', tools: 'Python, Flask, HTML, CSS', status: 'In progress', pub: true },
+      { id: 'p2', name: 'Python programs', about: 'Basic scripts written while learning the language. Names and code will be added here.', tools: 'Python', status: 'In progress', pub: true, todo: true },
+      { id: 'p3', name: 'C programs', about: 'Basic programs written while learning C. Names and code will be added here.', tools: 'C', status: 'In progress', pub: true, todo: true },
+      { id: 'p4', name: 'RAPTOR flowcharts', about: 'Algorithms planned as flowcharts before writing any code. Pictures will be added here.', tools: 'RAPTOR', status: 'Finished', pub: true, todo: true }
+    ],
+    tasks: [
+      { id: newId(), name: 'Review the SalCode demo', due: dayFrom(0), link: 'p1', priority: 'High', done: false },
+      { id: newId(), name: "Solve five problems on Bayes' theorem", due: dayFrom(0), link: 'stat', priority: 'Normal', done: false },
+      { id: newId(), name: 'Revise the chain rule', due: dayFrom(-1), link: 'calc', priority: 'Normal', done: false },
+      { id: newId(), name: 'Collect Python and C programs for the homepage', due: dayFrom(1), link: 'p2', priority: 'High', done: false },
+      { id: newId(), name: 'Write a C program that reverses an array', due: dayFrom(3), link: 'prog', priority: 'Normal', done: false },
+      { id: newId(), name: 'Choose colours for SalCode', due: dayFrom(-2), link: 'p1', priority: 'Normal', done: true }
+    ],
+    notes: [
+      { id: newId(), name: "Bayes' theorem", link: 'stat', body: 'P(A|B) = P(B|A) × P(A) / P(B)\n\nUse it to update a probability after new evidence.' },
+      { id: newId(), name: 'Loops in C', link: 'prog', body: 'for: when the count is known\nwhile: check first, then run\ndo while: runs at least once' },
+      { id: newId(), name: 'Ideas for SalCode', link: 'p1', body: 'Show real programs on the homepage.\nAdd RAPTOR flowchart pictures.\nPractise explaining the database.' }
+    ],
+    exams: [
+      { id: newId(), name: 'Calculus class test', subject: 'calc', date: dayFrom(12), type: 'Exam' },
+      { id: newId(), name: 'Programming lab record', subject: 'prog', date: dayFrom(16), type: 'Assignment' },
+      { id: newId(), name: 'Probability internal exam', subject: 'stat', date: dayFrom(21), type: 'Exam' }
+    ],
+    slots: [[0, '09:30', '10:30', 'prog'], [0, '11:00', '12:00', 'calc'], [1, '09:30', '10:30', 'stat'], [1, '13:30', '15:30', 'prog'], [2, '09:30', '10:30', 'calc'], [2, '11:00', '12:00', 'stat'], [3, '10:30', '11:30', 'prog'], [4, '09:30', '10:30', 'stat'], [4, '11:00', '12:00', 'calc']]
+      .map(([day, start, end, subject]) => ({ id: newId(), day: String(day), start, end, subject, room: '' })),
+    marks: [['prog', -75, 14], ['calc', -72, 11], ['stat', -68, 13], ['prog', -45, 16], ['calc', -41, 13], ['stat', -38, 15], ['prog', -15, 17], ['calc', -12, 12], ['stat', -9, 16]]
+      .map(([subject, d, got], i) => ({ id: newId(), name: `Class test ${Math.floor(i / 3) + 1}`, subject, date: dayFrom(d), got, total: 20 })),
+    sessions: [[-6, 'prog', 50], [-5, 'calc', 25], [-4, 'stat', 75], [-3, 'prog', 50], [-3, 'calc', 25], [-2, 'stat', 50], [-1, 'calc', 50], [-1, 'prog', 50], [0, 'stat', 25]]
+      .map(([d, subject, m]) => ({ id: newId(), date: dayFrom(d), subject, m }))
+  };
+}
+
+const KEY = 'salcode-demo-v1';
+let S;
+try { S = JSON.parse(localStorage.getItem(KEY)); } catch { /* storage blocked: keep data in memory */ }
+S = S || sampleData();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* memory only */ } };
+
+const subj = (id) => S.subjects.find((s) => s.id === id);
+const linkName = (id) => { const s = subj(id); if (s) return subjTag(s); const p = S.projects.find((x) => x.id === id); return p ? esc(p.name) : ''; };
+const subjTag = (s) => `<span class="dot" style="--c:var(${s.color})"></span>${esc(s.short)}`;
+
+/* ===== Homepage ===== */
+const themeBtn = () => `<button class="btn" data-act="theme" data-k="theme">${document.documentElement.dataset.theme === 'dark' ? 'Light theme' : 'Dark theme'}</button>`;
+const topBar = (links) => `<header class="top"><a class="logo" href="#home">Sal<b>Code</b></a>${links ? '<nav aria-label="Page sections"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>' : ''}${themeBtn()}${links ? '<a class="btn main" href="#login">Log in</a>' : ''}</header>`;
+
+const flowchart = `<svg viewBox="0 0 380 470" role="img" aria-label="Flowchart: start with an idea, plan it in RAPTOR, write it in Python or C, test it. If it does not work, go back and rewrite. If it works, add it to SalCode.">
+  <path class="wire" d="M170 48V76M170 124V152M170 200V228M170 330V390M170 279H345V176H262"/>
+  <path d="M165 69l5 8 5-8zM165 145l5 8 5-8zM165 221l5 8 5-8zM165 383l5 8 5-8zM269 171l-8 5 8 5z" fill="var(--ink2)"/>
+  <g data-n="0"><rect class="shape" x="100" y="6" width="140" height="42" rx="21"/><text x="170" y="32">Have an idea</text></g>
+  <g data-n="1"><path class="shape" d="M96 76H262L244 124H78z"/><text x="170" y="105">Plan it in RAPTOR</text></g>
+  <g data-n="2"><rect class="shape" x="78" y="152" width="184" height="48"/><text x="170" y="181">Write it in Python or C</text></g>
+  <g data-n="3"><path class="shape" d="M170 228L258 279 170 330 82 279z"/><text x="170" y="284">Does it work?</text></g>
+  <g data-n="4"><rect class="shape" x="85" y="390" width="170" height="46" rx="23"/><text x="170" y="418">Add it to SalCode</text></g>
+  <text x="302" y="271">No</text><text x="190" y="363">Yes</text></svg>`;
+
+function home() {
+  const [first, ...rest] = S.projects.filter((p) => p.pub);
+  return topBar(true) + `<main>
+  <section class="wrap hero"><div><h1>Hi, I'm Swalih Salim.</h1>
+    <p>I'm a first-year Computer Science student at Cochin University of Science and Technology, learning to turn ideas into flowcharts, and flowcharts into working programs.</p>
+    <div class="row"><a class="btn main" href="#projects">See my projects</a><a class="btn" href="#about">About me</a></div></div>
+    <div class="flow">${flowchart}<div class="flow-foot"><span class="small muted" id="flow-text">How I build a program</span><button class="btn" data-act="run">Run flowchart</button></div></div></section>
+  <section class="wrap band" id="about"><h2>About me</h2><div><p>I'm on the 5-year Integrated M.Sc. programme in Computer Science, specialising in Artificial Intelligence and Data Science, with Statistics as my minor. SalCode is where I share what I make and organise what I study.</p>
+    <dl class="facts"><dt>University</dt><dd>Cochin University of Science and Technology</dd><dt>Programme</dt><dd>5-Year Integrated M.Sc. Computer Science (AI and Data Science)</dd><dt>Currently in</dt><dd>1st year, 2nd semester</dd><dt>Minor</dt><dd>Statistics</dd></dl></div></section>
+  <section class="wrap band" id="projects"><h2>Projects</h2><div>${first ? `<article class="featured"><h3>${esc(first.name)}</h3><p>${esc(first.about)}</p><span>${esc(first.tools)}</span></article>` : '<p class="empty">No public projects yet.</p>'}
+    <ul class="plist">${rest.map((p) => `<li><h3>${esc(p.name)}</h3><div><p>${esc(p.about)}</p><p class="small muted">${esc(p.tools)} ${p.todo ? '<span class="tag todo">Placeholder</span>' : ''}</p></div></li>`).join('')}</ul></div></section>
+  <section class="wrap band"><h2>What I'm learning</h2><ul class="skills"><li><b>Python</b><span class="muted">Basic scripts, and Flask for this website</span></li><li><b>C</b><span class="muted">Basic programs</span></li><li><b>Algorithm design</b><span class="muted">Flowcharts in RAPTOR</span></li><li><b>Mathematics</b><span class="muted">Calculus, probability theory and distributions</span></li></ul></section>
+  <section class="wrap band" id="contact"><h2>Contact</h2><div><p>Your chosen contact links will appear here. <span class="tag todo">Placeholder</span></p></div></section></main>
+  <footer class="wrap">SalCode by Swalih Salim</footer>`;
+}
+
+let flowTimer;
+function runFlow() {
+  clearInterval(flowTimer);
+  const steps = [[0, 'Start with an idea'], [1, 'Plan the steps first'], [2, 'Turn the plan into code'], [3, 'Not yet. Find the bug'], [2, 'Fix the code'], [3, 'Yes, it works'], [4, 'Finished']];
+  let i = 0;
+  const next = () => {
+    if (!$('#flow-text')) return clearInterval(flowTimer);
+    document.querySelectorAll('[data-n]').forEach((g) => g.classList.toggle('on', i < steps.length && +g.dataset.n === steps[i][0]));
+    if (i >= steps.length) { $('#flow-text').textContent = 'How I build a program'; return clearInterval(flowTimer); }
+    $('#flow-text').textContent = steps[i][1]; i++;
+  };
+  next(); flowTimer = setInterval(next, 1000);
+}
+
+/* ===== Login (not connected in the demo) ===== */
+const login = () => topBar(false) + `<main class="login"><h1>Log in</h1><p class="muted">Login isn't connected in this demo. Leave the boxes empty and continue.</p>
+  <form id="login"><label class="field"><span>Email</span><input type="email" autocomplete="off"></label><label class="field"><span>Password</span><input type="password" autocomplete="off"></label>
+  <button class="btn main" style="width:100%;margin-top:22px">Open the demo workspace</button></form></main>`;
+
+/* ===== Workspace pages ===== */
+const PAGES = { dashboard: 'Dashboard', projects: 'Projects', tasks: 'Tasks', notes: 'Notes', syllabus: 'Syllabus', timetable: 'Timetable', marks: 'Marks', timer: 'Timer' };
+const head = (title, button = '') => `<div class="head"><h1>${title}</h1>${button}</div>`;
+const add = (kind, label) => `<button class="btn main" data-act="form" data-kind="${kind}" data-k="add-${kind}">${label}</button>`;
+const edit = (kind, item, label) => `<button class="link" data-act="form" data-kind="${kind}" data-id="${item.id}" data-k="${item.id}">${esc(label ?? item.name)}</button>`;
+const byDate = (key) => (a, b) => String(a[key] || '9').localeCompare(String(b[key] || '9'));
+
+function streak() {
+  const days = new Set(S.sessions.map((x) => x.date));
+  let n = 0, i = days.has(dayFrom(0)) ? 0 : -1;
+  while (days.has(dayFrom(i))) { n++; i--; }
+  return n;
+}
+const taskRow = (t) => `<li><input type="checkbox" data-act="done" data-id="${t.id}" data-k="c${t.id}" ${t.done ? 'checked' : ''} aria-label="Mark ${esc(t.name)} as done"><div class="grow"><span class="${t.done ? 'done' : ''}">${edit('tasks', t)}</span><div class="small muted">${linkName(t.link)}${t.priority === 'High' && !t.done ? `${t.link ? ' · ' : ''}High priority` : ''}</div></div><span class="small ${!t.done && t.due && daysTo(t.due) < 0 ? 'late' : 'muted'}">${t.due ? (!t.done && daysTo(t.due) < 0 ? 'Late: ' : '') + when(t.due) : 'No date'}</span></li>`;
+
+function weekChart() {
+  const days = [-6, -5, -4, -3, -2, -1, 0].map((n) => ({ date: dayFrom(n), m: S.sessions.filter((x) => x.date === dayFrom(n)).reduce((a, x) => a + x.m, 0) }));
+  const max = Math.max(...days.map((d) => d.m), 1);
+  return `<div class="cols">${days.map((d) => { const text = `${when(d.date)}: ${mins(d.m)}`; return `<button class="col" data-tip="${text}" aria-label="${text}">${d.m && d.m === max ? `<span>${mins(d.m)}</span>` : ''}<i style="height:${d.m / max * 80}%"></i></button>`; }).join('')}</div>
+  <div class="days" aria-hidden="true">${days.map((d) => `<span>${parse(d.date).toLocaleDateString('en-IN', { weekday: 'short' })}</span>`).join('')}</div>`;
+}
+
+const views = {
+  dashboard() {
+    const due = S.tasks.filter((t) => !t.done && t.due && daysTo(t.due) <= 0).sort(byDate('due'));
+    const exams = S.exams.filter((e) => daysTo(e.date) >= 0).sort(byDate('date'));
+    const day = (new Date().getDay() + 6) % 7, classes = S.slots.filter((s) => +s.day === day).sort(byDate('start'));
+    const next = exams[0], n = next && daysTo(next.date);
+    return `<p class="lead">${due.length ? `${plural(due.length, 'task')} to finish today.` : 'Nothing due today.'} ${next ? `${esc(next.name)} ${n ? `in ${plural(n, 'day')}` : 'is today'}.` : ''}</p>
+    <div class="two"><div class="stack"><section class="panel"><div class="panel-head"><h2>Due now</h2>${add('tasks', 'Add task')}</div><ul class="list">${due.map(taskRow).join('') || '<li class="empty">All clear. Add a task or start a study session.</li>'}</ul></section>
+    <section class="panel"><div class="panel-head"><h2>Study time, last 7 days</h2><span class="small muted">${plural(streak(), 'day')} in a row</span></div>${weekChart()}</section></div>
+    <div class="stack"><section class="panel"><h2>Classes today</h2><ul class="list">${classes.map((s) => `<li><span class="muted small">${s.start}</span><span class="grow">${linkName(s.subject)}</span></li>`).join('') || '<li class="empty">No classes today.</li>'}</ul></section>
+    <section class="panel"><h2>Exams and deadlines</h2><ul class="list">${exams.slice(0, 4).map(examRow).join('') || '<li class="empty">Nothing coming up.</li>'}</ul></section>
+    <section class="panel"><h2>Syllabus</h2><div class="stack">${S.subjects.map(progress).join('')}</div></section></div></div>`;
+  },
+  projects: () => head('Projects', add('projects', 'Add project')) + `<div class="cards">${S.projects.map((p) => {
+    const t = S.tasks.filter((x) => x.link === p.id), d = t.filter((x) => x.done).length;
+    return `<article class="panel card"><h2>${edit('projects', p)}</h2><p class="muted">${esc(p.about)}</p><p class="small">${esc(p.tools)}</p><div class="push"><p class="small muted" style="margin-bottom:10px">${t.length ? `${d} of ${plural(t.length, 'task')} done` : 'No tasks yet'}</p><span class="tag">${esc(p.status)}</span> <span class="tag">${p.pub ? 'On homepage' : 'Private'}</span></div></article>`;
+  }).join('') || '<p class="empty">No projects yet. Add your first one.</p>'}</div>`,
+  tasks() {
+    const tests = { All: () => true, Today: (t) => !t.done && t.due && daysTo(t.due) <= 0, Upcoming: (t) => !t.done && (!t.due || daysTo(t.due) > 0), Done: (t) => t.done };
+    const list = S.tasks.filter(tests[ui.filter]).sort((a, b) => a.done - b.done || byDate('due')(a, b));
+    return head('Tasks', add('tasks', 'Add task')) + `<div class="seg" role="group" aria-label="Filter tasks">${Object.keys(tests).map((f) => `<button data-act="filter" data-v="${f}" data-k="f${f}" aria-pressed="${ui.filter === f}">${f}</button>`).join('')}</div><section class="panel"><ul class="list">${list.map(taskRow).join('') || '<li class="empty">No tasks here.</li>'}</ul></section>`;
+  },
+  notes: () => head('Notes', add('notes', 'Add note')) + `<input class="search" id="search" type="search" placeholder="Search notes" aria-label="Search notes" style="max-width:380px;margin-bottom:18px"><div class="cards" id="note-list">${noteCards('')}</div>`,
+  syllabus: () => head('Syllabus') + `<p class="muted" style="margin:-10px 0 20px">Topics are samples. Tick them off as you finish them, or add your own.</p><div class="cards" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">${S.subjects.map((s) => `<section class="panel"><p class="small muted">${esc(s.kind)}</p><h2>${esc(s.name)}</h2>${progress(s)}<ul class="list" style="margin-top:12px">${s.topics.map((t) => `<li><input type="checkbox" id="t${t.id}" data-act="topic" data-s="${s.id}" data-id="${t.id}" data-k="t${t.id}" ${t.done ? 'checked' : ''}><label class="grow ${t.done ? 'done' : ''}" for="t${t.id}">${esc(t.name)}</label></li>`).join('')}</ul>
+    <form class="row" data-topic="${s.id}" style="flex-wrap:nowrap;margin-top:12px"><input class="search" name="t" required maxlength="80" placeholder="New topic" aria-label="New topic for ${esc(s.short)}" data-k="nt${s.id}"><button class="btn">Add</button></form></section>`).join('')}</div>`,
+  timetable() {
+    const today = (new Date().getDay() + 6) % 7;
+    return head('Timetable', `<div class="row">${add('exams', 'Add exam or deadline')}<button class="btn" data-act="form" data-kind="slots" data-k="add-slots">Add class</button></div>`) + `<div class="stack"><section class="panel"><h2>Weekly classes</h2><div class="week">${DAYS.map((d, i) => `<div class="day ${i === today ? 'today' : ''}"><h3>${d}</h3>${S.slots.filter((s) => +s.day === i).sort(byDate('start')).map((s) => `<button class="slot" data-act="form" data-kind="slots" data-id="${s.id}" data-k="${s.id}"><b>${linkName(s.subject)}</b><span class="small muted">${s.start} to ${s.end}${s.room ? `<br>${esc(s.room)}` : ''}</span></button>`).join('') || '<p class="small muted">No classes</p>'}</div>`).join('')}</div></section>
+    <section class="panel"><h2>Exams and deadlines</h2><ul class="list">${[...S.exams].sort(byDate('date')).map(examRow).join('') || '<li class="empty">Nothing added yet.</li>'}</ul></section></div>`;
+  },
+  marks() {
+    const list = [...S.marks].sort(byDate('date')).reverse();
+    return head('Marks', add('marks', 'Add marks')) + `<div class="stack"><section class="panel"><h2>Test results over time</h2>${marksChart()}</section><div class="two"><section class="panel"><h2>All results</h2><div class="scroll"><table><thead><tr><th>Test</th><th>Subject</th><th>Date</th><th>Marks</th><th>%</th></tr></thead><tbody>${list.map((m) => `<tr><td>${edit('marks', m)}</td><td>${linkName(m.subject)}</td><td>${nice(m.date)}</td><td>${m.got}/${m.total}</td><td>${pct(m)}</td></tr>`).join('') || '<tr><td colspan="5" class="muted">No results yet.</td></tr>'}</tbody></table></div></section>
+    <section class="panel"><h2>SGPA estimate</h2><p class="small muted">Sample credits and grade points. Replace them with your own.</p><div class="scroll"><table><thead><tr><th>Subject</th><th>Credits</th><th>Points /10</th></tr></thead><tbody>${S.subjects.map((s) => `<tr><td>${esc(s.short)}</td>${['credits', 'gp'].map((f) => `<td><input type="number" min="0" max="10" step="0.5" value="${s[f]}" data-gp="${f}" data-s="${s.id}" aria-label="${esc(s.short)} ${f === 'gp' ? 'grade points' : 'credits'}"></td>`).join('')}</tr>`).join('')}</tbody></table></div><p style="margin-top:16px">Estimated SGPA: <b id="sgpa">${sgpa()}</b></p></section></div></div>`;
+  },
+  timer() {
+    const total = S.subjects.map((s) => ({ s, m: S.sessions.filter((x) => x.subject === s.id && daysTo(x.date) > -7).reduce((a, x) => a + x.m, 0) }));
+    const max = Math.max(...total.map((x) => x.m), 1), started = T.running || T.passed > 0;
+    return head('Study timer') + `<div class="two"><section class="panel"><div class="seg" role="group" aria-label="Session length" style="margin:0">${[25, 50].map((m) => `<button data-act="len" data-v="${m}" data-k="l${m}" aria-pressed="${T.len === m}" ${started ? 'disabled' : ''}>${m} minutes</button>`).join('')}</div>
+    <div class="clock" id="clock" role="timer">${clock()}</div><label class="field" style="margin:0 0 20px;max-width:320px"><span>Subject</span><select id="t-subject" ${started ? 'disabled' : ''}>${S.subjects.map((s) => `<option value="${s.id}" ${T.subject === s.id ? 'selected' : ''}>${esc(s.short)}</option>`).join('')}</select></label>
+    <div class="row"><button class="btn main" data-act="startstop" data-k="ss">${T.running ? 'Pause' : started ? 'Continue' : 'Start studying'}</button>${started ? '<button class="btn" data-act="finish">Finish and save</button>' : ''}</div></section>
+    <div class="stack"><section class="panel"><h2>${plural(streak(), 'day')} in a row</h2><p class="muted">Study on any day to keep your streak going.</p></section><section class="panel"><h2>By subject, last 7 days</h2><div class="stack">${total.map(({ s, m }) => `<div><div class="panel-head small"><span>${subjTag(s)}</span><span>${mins(m)}</span></div><div style="height:12px;margin-top:5px;width:${m / max * 100}%;background:var(${s.color});border-radius:0 4px 4px 0"></div></div>`).join('')}</div></section></div></div>
+    <section class="panel" style="margin-top:20px"><h2>Study time, last 7 days</h2>${weekChart()}</section>`;
+  }
+};
+
+const examRow = (e) => { const n = daysTo(e.date); return `<li><div class="grow">${edit('exams', e)}<div class="small muted">${linkName(e.subject)} · ${esc(e.type)} · ${nice(e.date)}</div></div><span class="small">${n < 0 ? 'Past' : n === 0 ? 'Today' : plural(n, 'day')}</span></li>`; };
+const progress = (s) => { const d = s.topics.filter((t) => t.done).length, p = s.topics.length ? d / s.topics.length * 100 : 0; return `<div><div class="panel-head small" style="margin-bottom:6px"><span>${subjTag(s)}</span><span class="muted">${d} of ${s.topics.length} topics</span></div><div class="meter" role="img" aria-label="${Math.round(p)}% finished"><i style="width:${p}%;--c:var(${s.color})"></i></div></div>`; };
+function noteCards(q) {
+  q = q.trim().toLowerCase();
+  return S.notes.filter((n) => (n.name + ' ' + n.body).toLowerCase().includes(q)).map((n) => `<article class="panel card"><h2>${edit('notes', n)}</h2><p class="note-body">${esc(n.body)}</p><p class="small muted push">${linkName(n.link)}</p></article>`).join('') || `<p class="empty">${q ? 'No notes match your search.' : 'No notes yet.'}</p>`;
+}
+const pct = (m) => Math.round(m.got / m.total * 100);
+const sgpa = () => { const c = S.subjects.reduce((a, s) => a + +s.credits, 0); return c ? (S.subjects.reduce((a, s) => a + s.credits * s.gp, 0) / c).toFixed(2) : 'Add credits'; };
+
+function marksChart() {
+  if (!S.marks.length) return '<p class="empty">Add your first result to see the chart.</p>';
+  const W = Math.max(320, Math.min(1000, innerWidth - (innerWidth > 860 ? 330 : 82))), H = 270, L = 40, R = 48, top = 12, bottom = 32;
+  const times = S.marks.map((m) => +parse(m.date)), lo = Math.min(...times), hi = Math.max(...times);
+  const x = (d) => hi === lo ? (L + W - R) / 2 : L + 8 + (+parse(d) - lo) / (hi - lo) * (W - L - R - 8), y = (p) => H - bottom - p / 100 * (H - top - bottom);
+  let g = [0, 25, 50, 75, 100].map((p) => `<line x1="${L}" x2="${W - R}" y1="${y(p)}" y2="${y(p)}" stroke="var(${p ? '--line' : '--axis'})"/><text x="${L - 8}" y="${y(p) + 4}" text-anchor="end">${p}%</text>`).join('');
+  g += `<text x="${L}" y="${H - 8}">${nice(iso(new Date(lo)))}</text>${hi > lo ? `<text x="${W - R}" y="${H - 8}" text-anchor="end">${nice(iso(new Date(hi)))}</text>` : ''}`;
+  for (const s of S.subjects) {
+    const pts = S.marks.filter((m) => m.subject === s.id).sort(byDate('date'));
+    g += `<polyline points="${pts.map((m) => x(m.date) + ',' + y(pct(m))).join(' ')}" fill="none" stroke="var(${s.color})" stroke-width="2" stroke-linejoin="round"/>`;
+    g += pts.map((m) => { const t = esc(`${s.short}, ${m.name}: ${pct(m)}% on ${nice(m.date)}`); return `<g class="pt" tabindex="0" role="img" aria-label="${t}" data-tip="${t}"><circle class="hit" cx="${x(m.date)}" cy="${y(pct(m))}" r="13" fill="transparent"/><circle cx="${x(m.date)}" cy="${y(pct(m))}" r="5" fill="var(${s.color})" stroke="var(--surface)" stroke-width="2"/></g>`; }).join('');
+  }
+  return `<div class="legend">${S.subjects.map((s) => `<span>${subjTag(s)}</span>`).join('')}</div><svg class="chart" viewBox="0 0 ${W} ${H}" role="group" aria-label="Line chart of test percentages by subject">${g}</svg>`;
+}
+
+/* ===== Study timer ===== */
+const T = { len: 25, subject: 'prog', running: false, passed: 0, from: 0 };
+const passed = () => Math.min(T.len * 60, T.passed + (T.running ? (Date.now() - T.from) / 1000 : 0));
+const clock = () => { const r = Math.ceil(T.len * 60 - passed()); return `${String(Math.floor(r / 60)).padStart(2, '0')}:${String(r % 60).padStart(2, '0')}`; };
+function finishTimer() {
+  const m = Math.floor(passed() / 60);
+  if (m) { S.sessions.push({ id: newId(), date: dayFrom(0), subject: T.subject, m }); save(); }
+  T.running = false; T.passed = 0;
+  say(m ? `Saved ${mins(m)} of study` : 'Not saved. Sessions under 1 minute are skipped');
+}
+setInterval(() => {
+  if (!T.running) return;
+  if (passed() >= T.len * 60) { finishTimer(); if (location.hash === '#app/timer') render(); }
+  else if ($('#clock')) $('#clock').textContent = clock();
+}, 500);
+
+/* ===== Add and edit forms: one form builder for every type ===== */
+const linkOpts = () => [['', 'Nothing'], ...S.projects.map((p) => [p.id, p.name]), ...S.subjects.map((s) => [s.id, s.short])];
+const subjOpts = () => S.subjects.map((s) => [s.id, s.short]);
+const same = (...a) => () => a.map((v) => [v, v]);
+const FORMS = {
+  projects: { title: 'project', fields: [['name', 'Name', 'text'], ['about', 'What it does', 'textarea'], ['tools', 'Tools used', 'text', 0], ['status', 'Status', same('Planned', 'In progress', 'Finished')], ['pub', 'Show on my homepage', 'checkbox']] },
+  tasks: { title: 'task', fields: [['name', 'Task', 'text'], ['due', 'Due date', 'date', 0], ['priority', 'Priority', same('Normal', 'High')], ['link', 'Linked to', linkOpts]] },
+  notes: { title: 'note', fields: [['name', 'Title', 'text'], ['body', 'Note', 'textarea'], ['link', 'Linked to', linkOpts]] },
+  exams: { title: 'exam or deadline', fields: [['name', 'Name', 'text'], ['type', 'Type', same('Exam', 'Assignment')], ['subject', 'Subject', subjOpts], ['date', 'Date', 'date']] },
+  slots: { title: 'class', fields: [['subject', 'Subject', subjOpts], ['day', 'Day', () => DAYS.map((d, i) => [String(i), d])], ['start', 'Starts', 'time'], ['end', 'Ends', 'time'], ['room', 'Room', 'text', 0]] },
+  marks: { title: 'marks', fields: [['name', 'Test name', 'text'], ['subject', 'Subject', subjOpts], ['date', 'Date', 'date'], ['got', 'Marks scored', 'number'], ['total', 'Out of', 'number']] }
+};
+function openForm(kind, id) {
+  const f = FORMS[kind], item = S[kind].find((x) => x.id === id) || {};
+  const input = ([key, label, type, required = 1]) => {
+    const v = item[key], attr = `name="${key}" ${required ? 'required' : ''}`;
+    if (type === 'checkbox') return `<label class="check"><input type="checkbox" name="${key}" ${v ? 'checked' : ''}>${label}</label>`;
+    const control = typeof type === 'function' ? `<select name="${key}">${type().map(([a, b]) => `<option value="${a}" ${v === a ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select>`
+      : type === 'textarea' ? `<textarea ${attr} maxlength="4000">${esc(v)}</textarea>`
+      : `<input type="${type}" ${attr} ${type === 'number' ? 'min="0" max="1000" step="0.5"' : 'maxlength="120"'} value="${esc(v)}">`;
+    return `<label class="field"><span>${label}${required || typeof type === 'function' ? '' : ' (optional)'}</span>${control}</label>`;
+  };
+  const d = $('#dlg');
+  d.innerHTML = `<h2 id="dlg-title">${id ? 'Edit' : 'Add'} ${f.title}</h2><form id="edit">${f.fields.map(input).join('')}<div class="actions">${id ? '<button type="button" class="btn danger" id="del">Delete</button>' : ''}<button type="button" class="btn" id="cancel" ${id ? '' : 'style="margin-left:auto"'}>Cancel</button><button class="btn main">Save</button></div></form>`;
+  d.showModal();
+  $('#cancel').onclick = () => d.close();
+  if (id) $('#del').onclick = (e) => {
+    if (e.target.dataset.sure) {
+      S[kind] = S[kind].filter((x) => x.id !== id);
+      if (kind === 'projects') [...S.tasks, ...S.notes].forEach((x) => { if (x.link === id) x.link = ''; });
+      save(); d.close(); render(); say('Deleted');
+    } else { e.target.dataset.sure = 1; e.target.textContent = 'Really delete?'; }
+  };
+  const form = $('#edit');
+  form.oninput = (e) => e.target.setCustomValidity && e.target.form.querySelectorAll('input').forEach((i) => i.setCustomValidity(''));
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form)), bad = (n, text) => { form.elements[n].setCustomValidity(text); form.reportValidity(); };
+    if (data.name !== undefined && !(data.name = data.name.trim())) return bad('name', 'Please enter a name.');
+    if (kind === 'projects') { data.pub = form.elements.pub.checked; data.todo = false; }
+    if (kind === 'marks') { data.got = +data.got; data.total = +data.total; if (!data.total) return bad('total', 'This must be more than 0.'); if (data.got > data.total) return bad('got', `This can't be more than ${data.total}.`); }
+    if (kind === 'slots' && data.end <= data.start) return bad('end', 'The class must end after it starts.');
+    if (id) Object.assign(item, data); else S[kind].push({ id: newId(), done: false, ...data });
+    save(); d.close(); render(); say('Saved');
+  };
+}
+
+/* ===== Showing pages ===== */
+const ui = { filter: 'All' };
+let msgTimer;
+function say(text) { const m = $('#msg'); m.textContent = text; m.hidden = false; clearTimeout(msgTimer); msgTimer = setTimeout(() => { m.hidden = true; }, 2600); }
+
+function render() {
+  const key = document.activeElement?.dataset?.k, hash = location.hash.slice(1);
+  $('#tip').hidden = true;
+  if (hash === 'login') $('#root').innerHTML = login();
+  else if (hash.startsWith('app')) {
+    const page = views[hash.split('/')[1]] ? hash.split('/')[1] : 'dashboard';
+    $('#root').innerHTML = `<div class="app"><aside class="side"><a class="logo" href="#home">Sal<b>Code</b></a><nav aria-label="Workspace">${Object.entries(PAGES).map(([k, v]) => `<a href="#app/${k}" ${k === page ? 'aria-current="page"' : ''}>${v}</a>`).join('')}</nav><div class="side-foot">${themeBtn()}<button class="btn" data-act="reset">Reset demo</button><a class="btn plain" href="#home">Log out</a></div></aside><main class="work"><p class="demo-note">Demo with sample data. Changes stay in this browser only.</p>${views[page]()}</main></div>`;
+  } else $('#root').innerHTML = home();
+  if (key) document.querySelector(`[data-k="${CSS.escape(key)}"]`)?.focus({ preventScroll: true });
+}
+addEventListener('hashchange', () => {
+  const id = location.hash.slice(1);
+  if (['about', 'projects', 'contact'].includes(id)) { if (!$('#about')) render(); $('#' + id).scrollIntoView(); }
+  else { render(); scrollTo(0, 0); }
+});
+
+/* ===== Clicks and typing ===== */
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const { act, id, v } = b.dataset;
+  if (act === 'run') return runFlow();
+  if (act === 'form') return openForm(b.dataset.kind, id);
+  if (act === 'theme') { const t = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = t; try { localStorage.setItem('salcode-theme', t); } catch { /* ignore */ } }
+  if (act === 'done') { const t = S.tasks.find((x) => x.id === id); t.done = !t.done; }
+  if (act === 'topic') { const t = subj(b.dataset.s).topics.find((x) => x.id === id); t.done = !t.done; }
+  if (act === 'filter') ui.filter = v;
+  if (act === 'len') T.len = +v;
+  if (act === 'startstop') { if (T.running) { T.passed = passed(); T.running = false; } else { T.from = Date.now(); T.running = true; } }
+  if (act === 'finish') finishTimer();
+  if (act === 'reset') { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Really reset?'; return; } S = sampleData(); say('Sample data restored'); }
+  save(); render();
+});
+document.addEventListener('submit', (e) => {
+  if (e.target.id === 'login') { e.preventDefault(); location.hash = 'app/dashboard'; }
+  if (e.target.dataset.topic) { e.preventDefault(); const name = e.target.elements.t.value.trim(); if (name) { subj(e.target.dataset.topic).topics.push({ id: newId(), name, done: false }); save(); render(); } }
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'search') $('#note-list').innerHTML = noteCards(e.target.value);
+  if (e.target.id === 't-subject') T.subject = e.target.value;
+  if (e.target.dataset.gp) { subj(e.target.dataset.s)[e.target.dataset.gp] = Math.min(10, Math.max(0, +e.target.value || 0)); $('#sgpa').textContent = sgpa(); save(); }
+});
+const tip = (e) => {
+  const el = e.target.closest?.('[data-tip]'), t = $('#tip');
+  t.hidden = !el; if (!el) return;
+  t.textContent = el.dataset.tip;
+  const r = el.getBoundingClientRect();
+  t.style.left = Math.max(8, Math.min(innerWidth - t.offsetWidth - 8, r.left + r.width / 2 - t.offsetWidth / 2)) + 'px';
+  t.style.top = Math.max(8, (el.matches('.col') ? el.querySelector('i').getBoundingClientRect().top : r.top) - t.offsetHeight - 6) + 'px';
+};
+document.addEventListener('pointerover', tip);
+document.addEventListener('focusin', tip);
+
+let saved; try { saved = localStorage.getItem('salcode-theme'); } catch { /* ignore */ }
+document.documentElement.dataset.theme = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+render();
+</script>
+</body>
+</html>
